@@ -53,8 +53,8 @@
 Разложить свои образцы по файлам: общий и по одному на канал.
 
 ```bash
-python3 ~/.claude/skills/voice-dna-builder/scripts/analyze_corpus.py /tmp/corpus.txt            # весь корпус
-python3 ~/.claude/skills/voice-dna-builder/scripts/analyze_corpus.py /tmp/corpus-telegram.txt   # канал
+python3 ~/.claude/skills/lirohvost/scripts/analyze_corpus.py /tmp/corpus.txt            # весь корпус
+python3 ~/.claude/skills/lirohvost/scripts/analyze_corpus.py /tmp/corpus-telegram.txt   # канал
 ```
 
 - **Общий отчёт** — лексика: вводные, обороты, маркеры, пунктуация, формы анти-слоя.

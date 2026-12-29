@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" width="480" height="420" role="img" aria-label="Эскиз лирохвоста с поднятым хвостом">
+  <g fill="none" stroke="#9a7b4f" stroke-linecap="round" stroke-linejoin="round">
+    <!-- outer lyre feathers -->
+    <g stroke-width="5">
+      <path d="M252 262 C 236 196, 170 150, 178 86 C 182 52, 222 44, 226 74 C 228 90, 210 96, 204 84"/>
+      <path d="M262 268 C 318 236, 408 208, 420 138 C 426 100, 392 82, 378 106 C 370 120, 384 132, 394 122"/>
+    </g>
+    <!-- bars on the outer feathers -->
+    <g stroke-width="2.5">
+      <path d="M236 222 l14 -6 M220 190 l14 -8 M203 158 l15 -6 M190 126 l15 -3 M183 96 l14 2"/>
+      <path d="M300 250 l-4 -14 M334 234 l-6 -14 M366 214 l-9 -12 M392 188 l-12 -9 M410 156 l-14 -4"/>
+    </g>
+    <!-- filament feathers, the strings of the lyre -->
+    <g stroke-width="1.6">
+      <path d="M254 262 C 250 190, 232 120, 244 44"/>
+      <path d="M256 263 C 262 190, 256 120, 272 38"/>
+      <path d="M257 264 C 274 196, 282 124, 302 42"/>
+      <path d="M258 265 C 288 204, 308 136, 332 54"/>
+      <path d="M259 266 C 300 214, 334 152, 358 76"/>
+      <path d="M260 267 C 310 226, 356 174, 380 150"/>
+    </g>
+    <!-- two thin median plumes -->
+    <g stroke-width="2.2">
+      <path d="M255 262 C 246 170, 250 90, 258 22"/>
+      <path d="M257 264 C 280 180, 300 100, 318 26"/>
+    </g>
+    <!-- body, neck and head -->
+    <g stroke-width="5">
+      <path d="M262 268 C 250 244, 204 240, 170 256 C 150 264, 138 250, 130 232 C 124 216, 104 212, 94 224 C 90 230, 92 238, 98 244 C 108 256, 110 272, 122 290 C 142 318, 196 326, 232 308 C 250 300, 262 286, 262 268 Z"/>
+      <path d="M94 226 L 68 232 L 95 238"/>
+    </g>
+    <!-- wing -->
+    <path stroke-width="3" d="M158 270 C 186 258, 222 262, 244 280 C 220 296, 184 298, 160 286"/>
+    <path stroke-width="2" d="M178 276 C 196 272, 214 274, 228 281"/>
+    <!-- legs -->
+    <g stroke-width="4">
+      <path d="M176 318 L 168 372 M168 372 l-20 6 M168 372 l-6 12 M168 372 l16 8"/>
+      <path d="M212 316 L 216 372 M216 372 l-18 8 M216 372 l-2 12 M216 372 l18 6"/>
+    </g>
+    <!-- ground -->
+    <path stroke-width="2" d="M96 388 C 160 382, 250 392, 330 386"/>
+  </g>
+  <circle cx="108" cy="228" r="3.5" fill="#9a7b4f"/>
+</svg>
