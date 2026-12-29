@@ -255,6 +255,11 @@ def main():
     ).most_common(25)
 
     fillers = phrase_counts(lower, FILLER_CANDIDATES_RU + FILLER_CANDIDATES_EN)
+    # Сколько образцов содержат слово: «12 раз» в двух длинных постах и в двенадцати
+    # репликах — разные привычки, и скиллу нужна доля текстов, а не сумма.
+    filler_samples = {
+        word: sum(1 for s in samples if phrase_counts(s.lower(), [word])) for word in fillers
+    }
     markers = count_markers(joined, TEXT_MARKERS)
     emojis = Counter(EMOJI_RE.findall(joined))
 
@@ -288,7 +293,9 @@ def main():
     w("## Вводные / слова-подписи (кандидаты в DNA)")
     if fillers:
         for word, n in fillers.most_common():
-            w(f"- `{word}` — {n} раз")
+            in_samples = filler_samples[word]
+            w(f"- `{word}` — {n} раз, в {in_samples} из {total_samples} образцов "
+              f"({pct(in_samples, total_samples)})")
     else:
         w("- не найдено заметных вводных — голос, видимо, более «сухой»")
     w("")
@@ -360,7 +367,8 @@ def main():
         w("- Длинный формат → основной канал «посты/лонгриды».")
     if fillers:
         top_f = ", ".join(f"«{x}»" for x, _ in fillers.most_common(4))
-        w(f"- Обязательные вводные в финальном скилле: {top_f}.")
+        w(f"- Вводные автора: {top_f}. Доля образцов выше — потолок частоты: "
+          "не вставлять их в каждый текст.")
     if emojis or markers:
         top_m = ", ".join(f"`{x}`" for x, _ in (markers + emojis).most_common(3))
         w(f"- Маркеры иронии для тональности «ироничнее»: {top_m}.")
