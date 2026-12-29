@@ -48,3 +48,14 @@ class VoiceTests(unittest.TestCase):
             )
         self.assertEqual(result.stdout, "abc\n---\ndef\n")
         self.assertEqual(corpus.split_samples(result.stdout), ["abc", "def"])
+
+    def test_filler_share_of_samples(self):
+        # Счёт вхождений не говорит, как часто слово встречается в текстах:
+        # три «ну» в двух образцах из четырёх — это половина текстов, а не «везде».
+        result = subprocess.run(
+            [sys.executable, "scripts/analyze_corpus.py", "-"],
+            input="Ну привет.\n---\nНу, ну пока.\n---\nДа.\n---\nНет.",
+            text=True, capture_output=True, check=True,
+        )
+        self.assertIn("`ну` — 3 раз, в 2 из 4 образцов (50%)", result.stdout)
+        self.assertNotIn("Обязательные вводные", result.stdout)

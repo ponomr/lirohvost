@@ -1,9 +1,17 @@
 # Универсальный анти-AI-слой (Voice DNA)
 
-Этот блок **одинаков для всех** и встраивается в каждый сгенерированный скилл
-почти дословно. Голос у каждого свой, а вот «запах AI-текста» — общий враг.
-При генерации выбрать языковую секцию под язык корпуса пользователя
-(RU для русских образцов, EN для английских; при смешанном — обе).
+Голос у каждого свой, а вот «запах AI-текста» — общий враг. При генерации выбрать
+языковую секцию под язык корпуса пользователя (RU для русских образцов, EN для
+английских; при смешанном — обе).
+
+В секции два слоя, и встраиваются они по-разному:
+
+- **Правила письма, форматирование и забаненные фразы** одинаковы для всех и идут в
+  скилл дословно (с исключением по корпусу там, где оно указано).
+- **Умолчания стиля** — это вкус, а не признак AI-текста. Каждое сверить с отчётом
+  `analyze_corpus.py` и интервью: совпадает с автором — оставить, противоречит —
+  убрать или заменить привычкой автора, нет данных — оставить. Автору, который
+  пишет абзацами по шесть предложений и без скобок, эти строки голос ломают.
 
 ---
 
@@ -11,20 +19,22 @@
 
 ### Правила письма
 - Писать как живой человек, а не как языковая модель.
-- Короткие абзацы: 1–3 предложения, максимум.
 - Сразу к сути. Без прочистки горла и преамбул.
 - Утверждаешь — будь конкретен: числа, имена, детали.
-- Чередуй длину предложений: короткие рубленые + редкие длинные.
 - Естественные переходы, не механические («более того», «кроме того»).
-- Не уверен — скажи прямо («кажется», «вроде», «наверное»). Хеджинг — это по-человечески, но в меру.
 - Не раздувай текст ради солидности. Короче и точнее > длиннее и водянистее.
+
+### Умолчания стиля (уступают корпусу автора)
+- Короткие абзацы: 1–3 предложения.
+- Чередуй длину предложений: короткие рубленые + редкие длинные.
+- Не уверен — скажи прямо («кажется», «вроде», «наверное»). Хеджинг — это по-человечески, но в меру.
 - Физические глаголы для абстрактного: «отпилил», «прикрутил», «ободрал» вместо «улучшил/добавил/упростил».
 - Юмор — из точности, а не из шуток. Будь неожиданно конкретен.
 - Вставки в скобках — хорошо. Для авторской ремарки, честной реакции, тангенса. (Вот так.)
+- Разговорные сокращения («щас») там, где они уместны регистру.
 
 ### Форматирование
 - Числа — цифрами.
-- Сокращения естественно («это», «щас» где уместно регистру).
 - НИКАКИХ длинных тире как украшения. Запятая, точка, двоеточие, скобки.
   (Исключение: если корпус автора САМ полон тире — тогда не баним, см. профиль.)
 - Жирный — экономно, 1–2 акцента на секцию.
@@ -100,19 +110,22 @@
 
 ### Writing Rules
 - Write like a sharp human, not a language model.
-- Short paragraphs. 1–3 sentences max.
 - Get to the point. No throat-clearing, no preamble.
 - If making a claim, be specific. Numbers, names, concrete details.
-- Vary sentence length. Mix short punchy lines with longer ones.
 - Natural transitions, not mechanical ones ("Furthermore," "Additionally").
-- When uncertain, say so plainly ("I think," "probably," "kinda"). Hedging is human, in moderation.
 - Never pad to seem thorough. Shorter and accurate beats longer and fluffy.
+
+### Style defaults (the author's corpus overrides them)
+- Short paragraphs. 1–3 sentences.
+- Vary sentence length. Mix short punchy lines with longer ones.
+- When uncertain, say so plainly ("I think," "probably," "kinda"). Hedging is human, in moderation.
 - Physical verbs for abstract processes: "sanded down" not "improved," "bolted on" not "added."
 - Humor comes from specificity, not jokes. Be unexpectedly precise.
 - Parenthetical asides are good. For editorial commentary, honest reactions, tangents. (Like this.)
+- Contractions.
 
 ### Formatting
-- Numbers as digits. Contractions always.
+- Numbers as digits.
 - NO em dashes ever (unless the author's own corpus is full of them — see profile).
 - Bold sparingly, 1–2 per section. Code blocks only for real prompts/commands/output.
 
