@@ -53,8 +53,8 @@
 Разложить свои образцы по файлам: общий и по одному на канал.
 
 ```bash
-python3 ~/.claude/skills/lirohvost/scripts/analyze_corpus.py /tmp/corpus.txt            # весь корпус
-python3 ~/.claude/skills/lirohvost/scripts/analyze_corpus.py /tmp/corpus-telegram.txt   # канал
+python3 "$SKILL_DIR"/scripts/analyze_corpus.py /tmp/corpus.txt            # весь корпус
+python3 "$SKILL_DIR"/scripts/analyze_corpus.py /tmp/corpus-telegram.txt   # канал
 ```
 
 - **Общий отчёт** — лексика: вводные, обороты, маркеры, пунктуация, формы анти-слоя.
@@ -192,11 +192,13 @@ python3 ~/.claude/skills/lirohvost/scripts/analyze_corpus.py /tmp/corpus-telegra
    (по языку корпуса; при смешанном — обе), сверив умолчания стиля и исключения.
 3. Удалить пустые блоки (каналы, тональности, ходы, для которых нет данных).
 4. `slug` = транслит/латиница имени, kebab-case, напр. `style-writer-ivanov`.
-5. Создать `~/.claude/skills/{{slug}}/SKILL.md` и записать результат.
+5. Создать `$SKILLS_HOME/{{slug}}/SKILL.md` и записать результат (`SKILLS_HOME` —
+   см. «Пути» в SKILL.md).
 6. Проверить frontmatter: валидный `name` + `description` с триггерами.
-7. Сохранить профиль голоса в `~/.claude/skills/{{slug}}/references/voice-profile.json`
+7. Сохранить профиль голоса в `$SKILLS_HOME/{{slug}}/references/voice-profile.json`
    (схема ниже) — он позволяет обновлять голос без повторного интервью.
-8. Сообщить пользователю, как вызвать (`/{{slug}}`), и перейти к калибровке.
+8. Сообщить пользователю, как вызвать голос (по имени `{{slug}}` так, как принято у
+   его агента, или просьбой «напиши в моём стиле»), и перейти к калибровке.
 
 ### Схема voice-profile.json
 
