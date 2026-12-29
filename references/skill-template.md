@@ -6,8 +6,9 @@
 2. Удалить блоки, для которых нет данных (лишние каналы, тональности, ходы, пустая
    таблица «Так не звучит»).
 3. Встроить нужную языковую секцию из `references/universal-anti-slop.md` ВМЕСТО блока `{{ANTI_SLOP}}`.
-4. Сохранить как `~/.claude/skills/{{skill-slug}}/SKILL.md`.
-5. Рядом сохранить `~/.claude/skills/{{skill-slug}}/references/voice-profile.json`
+4. Сохранить как `$SKILLS_HOME/{{skill-slug}}/SKILL.md` (`SKILLS_HOME` — см. «Пути»
+   в SKILL.md).
+5. Рядом сохранить `$SKILLS_HOME/{{skill-slug}}/references/voice-profile.json`
    (схема — в `extraction-guide.md`, Часть 6) — SKILL.md пересобирается из него, и то,
    чего в профиле нет, при обновлении пропадёт.
 
