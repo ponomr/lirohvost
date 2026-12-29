@@ -57,6 +57,11 @@ python3 "$SKILL_DIR"/scripts/analyze_corpus.py /tmp/corpus.txt            # ве
 python3 "$SKILL_DIR"/scripts/analyze_corpus.py /tmp/corpus-telegram.txt   # канал
 ```
 
+- **Шапка отчёта** — число слов и надёжность. При низкой (меньше 500 слов) попросить
+  ещё тексты; если их нет, в скилле писать «недостаточно данных» там, где привычку
+  не видно, а не достраивать её.
+- **Числа «на 1000 слов»** — для сравнения каналов между собой и отчёта до и после
+  обновления; сырые счётчики для этого не годятся.
 - **Общий отчёт** — лексика: вводные, обороты, маркеры, пунктуация, формы анти-слоя.
 - **Отчёт по каналу** (если в канале от 5 образцов) — длина, ритм, начала и концовки.
   Средняя длина по смеси реплик и лонгридов не описывает ни то, ни другое. Канал
@@ -247,12 +252,15 @@ python3 "$SKILL_DIR"/scripts/analyze_corpus.py /tmp/corpus-telegram.txt   # ка
   "corpus": [
     {"text": "образец дословно", "channel": "Telegram-чат", "kind": "own"}
   ],
-  "corpus_meta": {"samples": 12, "source": "telegram-export + вставка в чат"}
+  "corpus_meta": {"samples": 12, "words": 3400, "confidence": "высокая",
+                  "source": "telegram-export + вставка в чат"}
 }
 ```
 
 - `interview.target`: `current` — голос как есть, `aspirational` — голос «на вырост».
 - `corpus[].kind`: `own` — текст автора, `admired` — чужой текст-ориентир.
+- `corpus_meta.words` и `confidence` — из шапки отчёта `analyze_corpus.py` по общему
+  корпусу (`низкая` / `средняя` / `высокая`). При обновлении голоса пересчитать.
 - `corrections[].target`: куда правило попало в SKILL.md — `blacklist` («Так не
   звучит»), `checklist` или `rule` («Правила»).
 - Профиль `version: 1` хранит корпус массивом строк и не имеет `voice` и

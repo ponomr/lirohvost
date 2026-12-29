@@ -101,6 +101,64 @@ MIN_SAMPLES_WITH_FORM = 2
 MIN_CORPUS_FOR_SOFTENING = 5
 
 
+# Надёжность отчёта зависит от объёма текста, а не от числа образцов.
+CONFIDENCE_MEDIUM_WORDS = 500
+CONFIDENCE_HIGH_WORDS = 2000
+CONFIDENCE_HIGH_SAMPLES = 5
+
+PRONOUNS = {
+    "я": {"я", "меня", "мне", "мной", "мой", "моя", "моё", "мои", "i", "i'm", "i've", "i'll", "i'd", "me", "my"},
+    "мы": {"мы", "нас", "нам", "нами", "наш", "наша", "наше", "наши", "we", "we're", "we've", "us", "our"},
+    "вы": {"вы", "вас", "вам", "вами", "ваш", "ваша", "ваше", "ваши", "ты", "тебя", "тебе", "твой",
+           "you", "you're", "you've", "your"},
+}
+
+PUNCTUATION = {
+    "тире": lambda t: t.count("—") + t.count("--"),
+    "многоточия": lambda t: t.count("...") + t.count("…"),
+    "скобки": lambda t: min(t.count("("), t.count(")")),
+    "восклицания": lambda t: t.count("!"),
+    "вопросы": lambda t: t.count("?"),
+    "двоеточия": lambda t: len(re.findall(r":(?=\s|$)", t)),
+}
+
+
+def confidence_tier(total_words, total_samples):
+    if total_words >= CONFIDENCE_HIGH_WORDS and total_samples >= CONFIDENCE_HIGH_SAMPLES:
+        return "высокая"
+    if total_words >= CONFIDENCE_MEDIUM_WORDS:
+        return "средняя"
+    return "низкая"
+
+
+def sentence_lengths(samples):
+    lengths = []
+    for s in samples:
+        for part in SENT_SPLIT_RE.split(s):
+            n = len(WORD_RE.findall(part))
+            if n:
+                lengths.append(n)
+    return lengths
+
+
+def punctuation_per_1000(text):
+    """Знаки на 1000 слов: так сравнимы короткий канал с длинным и отчёт до и после обновления."""
+    words = len(WORD_RE.findall(text))
+    return {name: round(1000 * count(text) / words) if words else 0 for name, count in PUNCTUATION.items()}
+
+
+def single_sentence_paragraphs(samples):
+    """(абзацев из одного предложения, абзацев всего)."""
+    paragraphs = [p for s in samples for p in re.split(r"\n\s*\n", s) if p.strip()]
+    single = sum(1 for p in paragraphs if len(sentence_lengths([p])) == 1)
+    return single, len(paragraphs)
+
+
+def pronoun_counts(text_lower):
+    words = [w.replace("’", "'") for w in WORD_RE.findall(text_lower)]
+    return {name: sum(1 for w in words if w in forms) for name, forms in PRONOUNS.items()}
+
+
 def read_input(path):
     if path == "-":
         return sys.stdin.read()
@@ -239,12 +297,7 @@ def main():
     median_len = lengths[total_samples // 2]
 
     # Ритм предложений
-    sent_lengths = []
-    for s in samples:
-        for part in SENT_SPLIT_RE.split(s):
-            part = part.strip()
-            if part:
-                sent_lengths.append(len(WORD_RE.findall(part)))
+    sent_lengths = sentence_lengths(samples)
     avg_sent = sum(sent_lengths) / len(sent_lengths) if sent_lengths else 0
     short_sents = sum(1 for x in sent_lengths if x <= 5)
     long_sents = sum(1 for x in sent_lengths if x >= 20)
@@ -278,17 +331,31 @@ def main():
 
     forms = anti_slop_forms(samples)
 
+    total_words = len(WORD_RE.findall(joined))
+    tier = confidence_tier(total_words, total_samples)
+    per_1000 = punctuation_per_1000(joined)
+    single_paras, paragraphs = single_sentence_paragraphs(samples)
+    pronouns = pronoun_counts(lower)
+
     out = []
     w = out.append
     w("# Voice DNA — отчёт по корпусу\n")
-    w(f"**Образцов:** {total_samples}  |  **Символов всего:** {len(joined)}\n")
+    w(f"**Образцов:** {total_samples}  |  **Символов всего:** {len(joined)}  |  "
+      f"**Слов всего:** {total_words}  |  **Надёжность:** {tier}\n")
+    if tier == "низкая":
+        w(f"> Меньше {CONFIDENCE_MEDIUM_WORDS} слов: числа ниже ориентировочные. Чего в отчёте "
+          "не видно, в скилл писать как «недостаточно данных», а не угадывать.\n")
+    elif tier == "средняя":
+        w(f"> До высокой надёжности нужно от {CONFIDENCE_HIGH_WORDS} слов и от "
+          f"{CONFIDENCE_HIGH_SAMPLES} образцов: редкие привычки могут не проявиться.\n")
 
     w("## Длина и ритм")
     w(f"- Средняя длина образца: **{avg_len:.0f}** символов (медиана {median_len})")
     w(f"- Средняя длина предложения: **{avg_sent:.1f}** слов")
     w(f"- Коротких предложений (≤5 слов): {short_sents} ({pct(short_sents, len(sent_lengths))})")
     w(f"- Длинных предложений (≥20 слов): {long_sents} ({pct(long_sents, len(sent_lengths))})")
-    w("  → высокая доля и тех и других = намеренная игра длиной (хорошо для голоса)\n")
+    w("  → высокая доля и тех и других = намеренная игра длиной (хорошо для голоса)")
+    w(f"- Абзацев из одного предложения: {single_paras} из {paragraphs} ({pct(single_paras, paragraphs)})\n")
 
     w("## Вводные / слова-подписи (кандидаты в DNA)")
     if fillers:
@@ -313,6 +380,9 @@ def main():
     w("## Пунктуационные привычки")
     w(f"- Тире (—/--): {em_dash}  |  Многоточие: {ellipsis}  |  Скобки-вставки: {parens}")
     w(f"- Восклицания: {exclaim}  |  Вопросы: {question}  |  Сокращения (don't/it's): {contractions}")
+    w("- На 1000 слов (для сравнения каналов и версий): "
+      + ", ".join(f"{name} {n}" for name, n in per_1000.items()))
+    w("- Местоимения: " + ", ".join(f"{name} {n}" for name, n in pronouns.items()))
     w("")
 
     w("## Характерные обороты (n-граммы, ≥3 раз)")
