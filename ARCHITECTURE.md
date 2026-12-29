@@ -1,4 +1,4 @@
-# Voice DNA Builder
+# Лирохвост (Voice DNA Builder)
 
 ```mermaid
 flowchart TD

@@ -1,9 +1,9 @@
 ---
-name: voice-dna-builder
-description: Создаёт и дорабатывает персональный voice-скилл для любого пользователя — анализирует его реальные образцы текста, интервьюирует на них и генерирует готовый устанавливаемый SKILL.md с индивидуальным Voice DNA (профиль, каналы и их структура, фирменные ходы, тональности, «так не звучит», калибровочные примеры). Используй когда пользователь хочет «настроить свой стиль», «склонировать свой голос», «сделать скилл под мой стиль письма», «voice dna», «свой style-writer», «обучить агента писать как я», «обнови мой голос», либо жалуется, что его voice-скилл пишет не так.
+name: lirohvost
+description: Лирохвост (бывший voice-dna-builder) создаёт и дорабатывает персональный voice-скилл для любого пользователя — анализирует его реальные образцы текста, интервьюирует на них и генерирует готовый устанавливаемый SKILL.md с индивидуальным Voice DNA (профиль, каналы и их структура, фирменные ходы, тональности, «так не звучит», калибровочные примеры). Используй когда пользователь хочет «настроить свой стиль», «склонировать свой голос», «сделать скилл под мой стиль письма», «voice dna», «свой style-writer», «обучить агента писать как я», «обнови мой голос», «лирохвост», либо жалуется, что его voice-скилл пишет не так.
 ---
 
-# Voice DNA Builder
+# Лирохвост (Voice DNA Builder)
 
 Мастер, который превращает образцы текста человека в персональный writing-скилл,
 устанавливаемый в `~/.claude/skills/`. В результате — голос конкретного пользователя:
@@ -59,8 +59,8 @@ description: Создаёт и дорабатывает персональный
 - **JSON-экспорт Telegram Desktop** — лучший источник живого голоса:
 
 ```bash
-python3 ~/.claude/skills/voice-dna-builder/scripts/extract_telegram.py result.json            # покажет авторов
-python3 ~/.claude/skills/voice-dna-builder/scripts/extract_telegram.py result.json --from "Имя" -o /tmp/corpus.txt
+python3 ~/.claude/skills/lirohvost/scripts/extract_telegram.py result.json            # покажет авторов
+python3 ~/.claude/skills/lirohvost/scripts/extract_telegram.py result.json --from "Имя" -o /tmp/corpus.txt
 ```
 
 Если образцов мало (<5) — честно предупредить, что голос выйдет приблизительным.
@@ -71,8 +71,8 @@ python3 ~/.claude/skills/voice-dna-builder/scripts/extract_telegram.py result.js
 Свои образцы сохранить во временные файлы — общий и по одному на канал — и прогнать:
 
 ```bash
-python3 ~/.claude/skills/voice-dna-builder/scripts/analyze_corpus.py /tmp/corpus.txt
-python3 ~/.claude/skills/voice-dna-builder/scripts/analyze_corpus.py /tmp/corpus-<канал>.txt
+python3 ~/.claude/skills/lirohvost/scripts/analyze_corpus.py /tmp/corpus.txt
+python3 ~/.claude/skills/lirohvost/scripts/analyze_corpus.py /tmp/corpus-<канал>.txt
 ```
 
 Лексику брать из общего отчёта, длину, ритм и концовки — из отчёта канала (если в
